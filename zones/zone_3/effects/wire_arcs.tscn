@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://zones/zone_3/effects/wire_arcs.gd" id="script"]
+[ext_resource type="Shader" path="res://zones/zone_3/effects/arc.gdshader" id="arc"]
+
+[sub_resource type="ShaderMaterial" id="ArcMaterial"]
+shader = ExtResource("arc")
+
+[sub_resource type="StandardMaterial3D" id="SparkMaterial"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+disable_fog = true
+
+[sub_resource type="SphereMesh" id="SparkMesh"]
+material = SubResource("SparkMaterial")
+radius = 0.0026
+height = 0.013
+radial_segments = 4
+rings = 1
+
+[sub_resource type="Gradient" id="SparkColors"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.45, 0.93, 1, 1, 0.05, 0.3, 1, 1)
+
+[sub_resource type="Curve" id="Shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="WireArcs" type="MeshInstance3D"]
+material_override = SubResource("ArcMaterial")
+cast_shadow = 0
+script = ExtResource("script")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 0.8, 1, 1)
+omni_range = 0.4
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+mesh = SubResource("SparkMesh")
+direction = Vector3(0, 1, 0)
+particle_flag_align_y = true
+scale_amount_curve = SubResource("Shrink")
+color_ramp = SubResource("SparkColors")
+amount = 16
+lifetime = 0.35
+randomness = 0.6
+spread = 70.0
+gravity = Vector3(0, -5, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+scale_amount_min = 0.6
+scale_amount_max = 1.3
