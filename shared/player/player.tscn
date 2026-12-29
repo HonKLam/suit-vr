@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="9_pointer"]
 [ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="10_lhand"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="11_rhand"]
+[ext_resource type="PackedScene" uid="uid://cc6ngdqie8o8c" path="res://addons/godot-xr-tools/effects/vignette.tscn" id="12_vignette"]
+[ext_resource type="Script" path="res://shared/player/tunneling.gd" id="13_tunneling"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
 render_priority = 10
@@ -41,6 +43,11 @@ player_height_min = 0.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="VRCommonShaderCache" parent="XRCamera3D" unique_id=332323220 instance=ExtResource("3_khinc")]
+
+[node name="Tunneling" parent="XRCamera3D" instance=ExtResource("12_vignette")]
+script = ExtResource("13_tunneling")
+fade = 0.15
+auto_adjust = false
 
 [node name="XRController3D_left" type="XRController3D" parent="." unique_id=2052725722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, 0)
