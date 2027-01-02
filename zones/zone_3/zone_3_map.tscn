@@ -3,6 +3,25 @@
 [ext_resource type="Script" uid="uid://frkagm3mc52e" path="res://zones/zone_3/zone_3_map.gd" id="1_r7ntv"]
 [ext_resource type="Texture2D" uid="uid://be74ni83lxett" path="res://addons/godot-prototype-texture/PNG/grid_1024x1024/grid_black_1024x1024.png" id="2_bpuqj"]
 [ext_resource type="PackedScene" uid="uid://dsdsryfkln7g7" path="res://zones/zone_3/ring.tscn" id="3_ring"]
+[ext_resource type="Script" path="res://zones/zone_3/zone_3_audio.gd" id="z3a_script"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/atmo_hum_loop.wav" id="z3a_atmo_hum_loop"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/wire_crackle_loop.wav" id="z3a_wire_crackle_loop"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_start.wav" id="z3a_ring_start"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_start_mechanical.wav" id="z3a_ring_start_mechanical"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_collect.wav" id="z3a_ring_collect"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_drop_1.wav" id="z3a_ring_drop_1"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_drop_2.wav" id="z3a_ring_drop_2"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_drop_3.wav" id="z3a_ring_drop_3"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_resize_1.wav" id="z3a_ring_resize_1"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_resize_2.wav" id="z3a_ring_resize_2"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_resize_3.wav" id="z3a_ring_resize_3"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/ring_max_size.wav" id="z3a_ring_max_size"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/cable_ignite_1.wav" id="z3a_cable_ignite_1"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/cable_ignite_2.wav" id="z3a_cable_ignite_2"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/cable_ignite_3.wav" id="z3a_cable_ignite_3"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/bomb_explosion.wav" id="z3a_bomb_explosion"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/bomb_defuse.wav" id="z3a_bomb_defuse"]
+[ext_resource type="AudioStream" path="res://zones/zone_3/sounds/bomb_defuse_mechanical.wav" id="z3a_bomb_defuse_mechanical"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ppwoc"]
 albedo_texture = ExtResource("2_bpuqj")
@@ -138,3 +157,18 @@ mesh = SubResource("SphereMesh_obstacle")
 [node name="Gate8Box" type="MeshInstance3D" parent="Obstacles" unique_id=1424245884]
 transform = Transform3D(-0.043495, 0.048771, 0.046148, 0.059705, 0.053247, 1.1921e-09, -0.030715, 0.034441, -0.065348, -0.68287, 0.33116, -0.089195)
 mesh = SubResource("BoxMesh_obstacle")
+
+[node name="Zone3Audio" type="Node" parent="."]
+script = ExtResource("z3a_script")
+hum = ExtResource("z3a_atmo_hum_loop")
+crackle = ExtResource("z3a_wire_crackle_loop")
+ring_start = ExtResource("z3a_ring_start")
+ring_start_mechanical = ExtResource("z3a_ring_start_mechanical")
+ring_collect = ExtResource("z3a_ring_collect")
+ring_drops = Array[AudioStream]([ExtResource("z3a_ring_drop_1"), ExtResource("z3a_ring_drop_2"), ExtResource("z3a_ring_drop_3")])
+ring_resizes = Array[AudioStream]([ExtResource("z3a_ring_resize_1"), ExtResource("z3a_ring_resize_2"), ExtResource("z3a_ring_resize_3")])
+ring_max_size = ExtResource("z3a_ring_max_size")
+cable_ignites = Array[AudioStream]([ExtResource("z3a_cable_ignite_1"), ExtResource("z3a_cable_ignite_2"), ExtResource("z3a_cable_ignite_3")])
+explosion = ExtResource("z3a_bomb_explosion")
+defuse = ExtResource("z3a_bomb_defuse")
+defuse_mechanical = ExtResource("z3a_bomb_defuse_mechanical")

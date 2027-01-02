@@ -9,6 +9,9 @@ extends ZoneMap
 ##   stronger. Closer than danger_distance: clear on/off pulses at full strength.
 ## - Halfway along the wire the guide says halfway_voice.
 
+## Ring threaded at the green start, touching counts from now on
+signal armed
+
 const IDLE_COLOR: Color = Color(0.9, 0.9, 0.9)
 const ARMED_COLOR: Color = Color(0.2, 0.9, 0.3)
 const LOST_COLOR: Color = Color(0.9, 0.15, 0.1)
@@ -31,6 +34,8 @@ const RING_SAMPLES: int = 64
 ## Guide's line when the ring is halfway
 @export var halfway_voice: AudioStream
 
+## Gap between ring and wire or obstacle (m), last frame
+var wire_gap: float = INF
 var _points: PackedVector3Array # whole wire, global
 var _hot_points: PackedVector3Array # without the safe ends
 var _safe_count: int
@@ -65,8 +70,11 @@ func _process(delta: float) -> void:
 	if not _armed:
 		_armed = segment >= 0 and segment < _safe_count
 		ring.set_color(ARMED_COLOR if _armed else IDLE_COLOR)
+		if _armed:
+			armed.emit()
 		return
 	var gap := _closest_gap()
+	wire_gap = gap
 	if segment < 0 or gap < 0.0:
 		_lose()
 	elif segment >= _points.size() - 1 - _safe_count:
