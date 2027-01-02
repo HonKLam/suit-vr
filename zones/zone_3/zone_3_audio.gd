@@ -4,6 +4,9 @@ extends Node
 ## Hum loop in the background, ring sounds, crackle near the wire, ignite + explosion when lost,
 ## defuse when won.
 
+## The ignite sound plays for this long (s)
+signal ignited(duration: float)
+
 const SILENT_DB: float = -60.0
 const RING_VOICES: int = 6
 const VOICES: int = 3
@@ -15,6 +18,7 @@ const RESIZE_PITCH := Vector2(0.75, 1.3)
 const CRACKLE_FOLLOW: float = 20.0
 const RESIZE_FOLLOW: float = 12.0
 const HUM_FOLLOW: float = 0.4
+const IGNITE_FADE_TIME: float = 0.25
 ## Seconds until the hum picks a new level
 const HUM_CHANGE_TIME := Vector2(6.0, 18.0)
 
@@ -34,7 +38,7 @@ const HUM_CHANGE_TIME := Vector2(6.0, 18.0)
 
 @export_group("Volume")
 @export_range(-40.0, 12.0, 0.5) var hum_volume_db: float = -14.0
-@export_range(-40.0, 12.0, 0.5) var crackle_volume_db: float = -6.0
+@export_range(-40.0, 12.0, 0.5) var crackle_volume_db: float = -12.0
 @export_range(-40.0, 12.0, 0.5) var ring_start_volume_db: float = -6.0
 @export_range(-40.0, 12.0, 0.5) var ring_collect_volume_db: float = -8.0
 @export_range(-40.0, 12.0, 0.5) var ring_drop_volume_db: float = -8.0
@@ -50,12 +54,15 @@ const HUM_CHANGE_TIME := Vector2(6.0, 18.0)
 ## Chance (0..1) that the hum goes silent for a while
 @export_range(0.0, 1.0, 0.05) var hum_silent_chance: float = 0.2
 
+## Loudness of the crackle near the wire, 0..1
+var crackle_strength: float = 0.0
 var _map # zone_3_map.gd has no class_name
 var _ring: HotRing
 var _game: GameScene
 var _hum_player: AudioStreamPlayer
 var _crackle_player: AudioStreamPlayer3D
 var _resize_player: AudioStreamPlayer3D
+var _ignite_voice: AudioStreamPlayer3D
 var _ring_voices: Array[AudioStreamPlayer3D] = []
 var _voices: Array[AudioStreamPlayer] = []
 var _next_ring_voice: int = 0
@@ -66,7 +73,6 @@ var _is_armed: bool = false
 var _last_radius: float = 0.0
 var _was_at_max: bool = false
 var _resize_strength: float = 0.0 # 0..1
-var _crackle_strength: float = 0.0 # 0..1
 var _hum_level_db: float = -40.0 # fades in at the start
 var _hum_target_db: float = 0.0
 var _time_to_hum_change: float = 0.0
@@ -132,8 +138,8 @@ func _update_crackle(delta: float) -> void:
 	var target: float = 0.0
 	if _is_armed and _ring.held and _is_playing():
 		target = clampf(1.0 - _map.wire_gap / _map.warn_distance, 0.0, 1.0)
-	_crackle_strength = lerpf(_crackle_strength, target, 1.0 - exp(-CRACKLE_FOLLOW * delta))
-	_crackle_player.volume_db = crackle_volume_db + linear_to_db(maxf(_crackle_strength, 0.001))
+	crackle_strength = lerpf(crackle_strength, target, 1.0 - exp(-CRACKLE_FOLLOW * delta))
+	_crackle_player.volume_db = crackle_volume_db + linear_to_db(maxf(crackle_strength, 0.001))
 
 
 ## Faster = louder and higher. The max size sound uses the same speed.
@@ -167,9 +173,13 @@ func _on_armed() -> void:
 
 func _on_lost() -> void:
 	_end_round()
-	var ignite_voice: AudioStreamPlayer3D = _play_at_ring(_pick("ignite", cable_ignites), cable_volume_db)
-	if ignite_voice:
-		await ignite_voice.finished
+	_ignite_voice = _play_at_ring(_pick("ignite", cable_ignites), cable_volume_db)
+	ignited.emit(_ignite_voice.stream.get_length())
+
+
+## The fuse has burned down.
+func explode() -> void:
+	create_tween().tween_property(_ignite_voice, "volume_db", SILENT_DB, IGNITE_FADE_TIME)
 	_play(explosion, explosion_volume_db)
 
 
@@ -180,7 +190,7 @@ func _on_won() -> void:
 
 
 func _end_round() -> void:
-	_crackle_strength = 0.0
+	crackle_strength = 0.0
 	_crackle_player.volume_db = SILENT_DB
 	_resize_player.stop()
 

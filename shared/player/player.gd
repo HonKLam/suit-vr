@@ -6,7 +6,9 @@ const MENU_SIZE := Vector2(0.4, 0.4)
 
 ## Off: the screen on the wrist is hidden, it only shows up as the opened menu.
 @export var show_wrist_screen: bool = true
+@export var move_speed: float = 3.0
 
+@onready var tunneling: Tunneling = $XRCamera3D/Tunneling
 @onready var _screen: XRToolsViewport2DIn3D = $XRController3D_left/WristMenu
 @onready var _pointer: XRToolsFunctionPointer = $XRController3D_right/FunctionPointer
 @onready var _wrist_transform: Transform3D = _screen.transform
@@ -14,6 +16,7 @@ const MENU_SIZE := Vector2(0.4, 0.4)
 
 func _ready() -> void:
 	_screen.visible = show_wrist_screen
+	$XRController3D_left/MovementDirect.max_speed = move_speed
 
 func set_fling_boost(val: float) -> void:
 	$MovementClimb.fling_multiplier = val

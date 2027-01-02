@@ -22,6 +22,8 @@
 [ext_resource type="AudioStream" path="res://zones/zone_3/sounds/bomb_explosion.wav" id="z3a_bomb_explosion"]
 [ext_resource type="AudioStream" path="res://zones/zone_3/sounds/bomb_defuse.wav" id="z3a_bomb_defuse"]
 [ext_resource type="AudioStream" path="res://zones/zone_3/sounds/bomb_defuse_mechanical.wav" id="z3a_bomb_defuse_mechanical"]
+[ext_resource type="PackedScene" path="res://zones/zone_3/effects/wire_arcs.tscn" id="wire_arcs"]
+[ext_resource type="PackedScene" path="res://zones/zone_3/effects/wire_fuse.tscn" id="wire_fuse"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ppwoc"]
 albedo_texture = ExtResource("2_bpuqj")
@@ -172,3 +174,7 @@ cable_ignites = Array[AudioStream]([ExtResource("z3a_cable_ignite_1"), ExtResour
 explosion = ExtResource("z3a_bomb_explosion")
 defuse = ExtResource("z3a_bomb_defuse")
 defuse_mechanical = ExtResource("z3a_bomb_defuse_mechanical")
+
+[node name="WireArcs" parent="." instance=ExtResource("wire_arcs")]
+
+[node name="WireFuse" parent="." instance=ExtResource("wire_fuse")]

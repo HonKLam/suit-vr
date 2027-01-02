@@ -43,6 +43,8 @@ func _ready() -> void:
 	wrist_menu.resume_pressed.connect(_set_paused.bind(false))
 	wrist_menu.restart_pressed.connect(reset_scene)
 	wrist_menu.lobby_pressed.connect(_on_lobby_pressed)
+	wrist_menu.set_tunneling(player.tunneling.is_on)
+	wrist_menu.tunneling_toggled.connect(player.tunneling.set_on)
 	time_left = map.time_limit
 	narrator = Narrator.new()
 	narrator.name = "Narrator"
